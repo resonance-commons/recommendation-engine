@@ -13,6 +13,7 @@ def _centroids(profile, field):
     if not isinstance(entries, list):
         raise ValueError(f"{field} must be a list")
     result = []
+    weights = []
     for item in entries:
         if not isinstance(item, dict):
             raise ValueError("Centroid must be an object")
@@ -27,7 +28,15 @@ def _centroids(profile, field):
             }
         )
         result.append(values)
-    return np.stack(result) if result else None
+        weights.append(item["weight"])
+    if not result:
+        return None, None
+    shares = np.asarray(weights, dtype=np.float64)
+    # Relative evidence shares must be scale invariant without overflowing the
+    # sum when an external profile uses large, individually finite weights.
+    shares = shares / shares.max()
+    shares = shares / shares.sum()
+    return np.stack(result), shares
 
 
 def _ids(profile, field):
@@ -57,9 +66,9 @@ def recommend(
 ):
     """Rank candidates with explicit score contributions, exclusions and diversity.
 
-    No model is trained here. Positive affinity is the best compatible positive
-    centroid; negatives subtract 0.5 times their nonnegative affinity. Unseen
-    items receive a 0.05 novelty bonus before MMR weighting.
+    Positive evidence shares allocate list positions across available taste
+    centers. MMR ranks feasible candidates within the selected taste center.
+    No model is trained here; numerical scores are not probabilities.
     """
     if not isinstance(profile, dict):
         raise ValueError("Taste profile must be an object")
@@ -75,8 +84,8 @@ def recommend(
         raise ValueError("include_unknown_availability must be boolean")
     space = identifier(profile.get("space_id"), "space_id")
     dimensions = profile.get("dimensions")
-    positives = _centroids(profile, "positive_centroids")
-    negatives = _centroids(profile, "negative_centroids")
+    positives, taste_shares = _centroids(profile, "positive_centroids")
+    negatives, _ = _centroids(profile, "negative_centroids")
     if positives is None:
         raise ValueError("No positive taste evidence; supply explicit seeds/likes first")
     excluded = _ids(profile, "excluded_recording_ids") | _ids(profile, "seed_recording_ids")
@@ -116,7 +125,10 @@ def recommend(
             diagnostics["not_confirmed_available"] += 1
             continue
         positive_scores = np.clip(positives @ values, -1, 1)
-        centroid_index = int(np.argmax(positive_scores))
+        centroid_index = max(
+            range(len(positive_scores)),
+            key=lambda i: (float(positive_scores[i]), float(taste_shares[i]), -i),
+        )
         positive = float(positive_scores[centroid_index])
         negative = (
             max(0.0, float(np.max(np.clip(negatives @ values, -1, 1))))
@@ -139,6 +151,7 @@ def recommend(
         )
     selected = []
     counts = Counter()
+    taste_counts = Counter()
     groups = set()
     while pool and len(selected) < top_k:
         choices = []
@@ -156,11 +169,27 @@ def recommend(
             choices.append((score, item["recording"]["recording_id"], redundancy, item))
         if not choices:
             break
+        # A very old isolated like must not gain equal influence simply by
+        # forming its own taste center. Allocate each next slot to the greatest
+        # deficit against the profile's recency-weighted evidence shares.
+        # Only currently feasible centers participate; artist/identity/source
+        # constraints remain enforced when a center's candidates are exhausted.
+        eligible_centers = {choice[3]["centroid_index"] for choice in choices}
+        next_center = min(
+            eligible_centers,
+            key=lambda i: (
+                -(taste_shares[i] * (len(selected) + 1) - taste_counts[i]),
+                -taste_shares[i],
+                i,
+            ),
+        )
+        choices = [choice for choice in choices if choice[3]["centroid_index"] == next_center]
         score, _, redundancy, item = min(choices, key=lambda choice: (-choice[0], choice[1]))
         item["score"] = score
         item["redundancy"] = redundancy
         selected.append(item)
         counts[item["artist"]] += 1
+        taste_counts[item["centroid_index"]] += 1
         groups.add(item["group"])
         pool = [candidate for candidate in pool if candidate is not item]
     result = []
@@ -171,6 +200,7 @@ def recommend(
                 "value": relevance_weight * item["positive"],
                 "cosine_similarity": item["positive"],
                 "centroid_index": item["centroid_index"],
+                "centroid_weight": float(taste_shares[item["centroid_index"]]),
             },
             {"code": "negative_penalty", "value": -relevance_weight * 0.5 * item["negative"]},
             {"code": "novelty_bonus", "value": relevance_weight * item["novelty"]},
@@ -195,6 +225,14 @@ def recommend(
             "max_per_artist": max_per_artist,
             "availability": "include_unknown" if include_unknown_availability else "confirmed_only",
             "scores_are_probabilities": False,
+            "taste_allocation": "recency_weighted_deficit_v1",
+            "positive_centroid_weights": taste_shares.tolist(),
+            "profile_as_of": profile.get("as_of"),
         },
-        "diagnostics": {**dict(diagnostics), "requested": top_k, "returned": len(result)},
+        "diagnostics": {
+            **dict(diagnostics),
+            "requested": top_k,
+            "returned": len(result),
+            "taste_allocations": [taste_counts[i] for i in range(len(taste_shares))],
+        },
     }
