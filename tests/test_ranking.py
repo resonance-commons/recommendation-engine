@@ -1,0 +1,140 @@
+import json
+import subprocess
+import sys
+
+import pytest
+
+from recommendation_engine import recommend
+
+
+def record(rid, values, *, artist=None, available=True, **extra):
+    return {
+        "schema_version": "1.0.0",
+        "recording_id": rid,
+        "artists": [artist or rid],
+        "available": available,
+        "embedding": {"space_id": "toy:1", "dimensions": 2, "values": values},
+        **extra,
+    }
+
+
+def profile():
+    return {
+        "schema_version": "1.0.0",
+        "space_id": "toy:1",
+        "dimensions": 2,
+        "positive_centroids": [{"values": [1, 0], "weight": 1}],
+        "negative_centroids": [],
+        "seed_recording_ids": ["seed"],
+        "excluded_recording_ids": ["disliked"],
+        "seen_recording_ids": [],
+    }
+
+
+def test_exclusions_availability_groups_and_explanation_arithmetic():
+    candidates = [
+        record("seed", [1, 0], recording_group_id="g1"),
+        record("seed-reissue", [1, 0], recording_group_id="g1"),
+        record("disliked", [1, 0]),
+        record("offline", [1, 0], available=False),
+        record("unknown", [1, 0], available=None),
+        record("b", [0.9, 0.1]),
+        record("a", [1, 0]),
+    ]
+    result = recommend(profile(), candidates, top_k=20)
+    assert [r["recording_id"] for r in result["recommendations"]] == ["a", "b"]
+    assert result["diagnostics"]["returned"] == 2
+    for recommendation in result["recommendations"]:
+        assert sum(reason["value"] for reason in recommendation["reasons"]) == pytest.approx(
+            recommendation["score"]
+        )
+
+
+def test_artist_cap_does_not_relax_silently_and_ids_break_ties():
+    candidates = [
+        record("c", [1, 0], artist="Same"),
+        record("b", [1, 0], artist="Same"),
+        record("a", [1, 0], artist="Same"),
+    ]
+    result = recommend(profile(), candidates, top_k=3, max_per_artist=1)
+    assert [r["recording_id"] for r in result["recommendations"]] == ["a"]
+
+
+def test_negative_evidence_changes_order_and_diversity_changes_second_choice():
+    candidates = [record("a", [1, 0]), record("b", [0.99, 0.1]), record("c", [0.3, 1])]
+    diversified = recommend(profile(), candidates, top_k=2, relevance_weight=0.3)
+    assert [r["recording_id"] for r in diversified["recommendations"]] == ["a", "c"]
+    p = profile() | {
+        "positive_centroids": [{"values": [1, 1], "weight": 1}],
+        "negative_centroids": [{"values": [1, 0], "weight": 1}],
+    }
+    assert (
+        recommend(p, [record("a", [1, 0]), record("b", [0, 1])], top_k=1)["recommendations"][0][
+            "recording_id"
+        ]
+        == "b"
+    )
+
+
+def test_namespace_and_invalid_vectors_are_rejected_even_in_search_envelope():
+    wrong = record("a", [1, 0])
+    wrong["embedding"]["space_id"] = "other"
+    with pytest.raises(ValueError, match="incompatible"):
+        recommend(profile(), [wrong])
+    with pytest.raises(ValueError, match="dimensions"):
+        recommend(profile(), {"space_id": "toy:1", "dimensions": 3, "results": []})
+    with pytest.raises(ValueError, match="zero"):
+        recommend(profile(), [record("a", [0, 0])])
+    with pytest.raises(ValueError, match="positive taste"):
+        recommend(profile() | {"positive_centroids": []}, [record("a", [1, 0])])
+
+
+def test_duplicate_ids_collapse_and_unknown_availability_requires_opt_in():
+    a = record("a", [1, 0], available=None)
+    assert recommend(profile(), [a, a.copy()])["recommendations"] == []
+    assert (
+        len(
+            recommend(profile(), [a, a.copy()], include_unknown_availability=True)[
+                "recommendations"
+            ]
+        )
+        == 1
+    )
+    with pytest.raises(ValueError, match="Conflicting"):
+        recommend(profile(), [a, a | {"artists": ["Other"]}])
+
+
+def test_cli_search_results_envelope(tmp_path):
+    p = tmp_path / "profile.json"
+    p.write_text(json.dumps(profile()))
+    candidates = tmp_path / "candidates.json"
+    candidates.write_text(
+        json.dumps(
+            {
+                "schema_version": "1.0.0",
+                "space_id": "toy:1",
+                "dimensions": 2,
+                "results": [
+                    {"recording_id": "a", "similarity": 1, "recording": record("a", [1, 0])}
+                ],
+            }
+        )
+    )
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "recommendation_engine.cli",
+            "recommend",
+            "--profile",
+            str(p),
+            "--candidates",
+            str(candidates),
+            "--top-k",
+            "1",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout)["recommendations"][0]["recording_id"] == "a"
