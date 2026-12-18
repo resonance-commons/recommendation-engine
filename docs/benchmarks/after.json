@@ -1,0 +1,56 @@
+{
+  "benchmark_schema_version": "1.0.0",
+  "package_version": "0.2.1",
+  "synthetic": true,
+  "seed": 20261218,
+  "dimensions": 12,
+  "top_k": 20,
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "platform": "Darwin",
+    "machine": "arm64",
+    "cpu_count": 18,
+    "thread_limits": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "measurement": "One warmup; sequential recommend calls including validation. Traced peak is a separate untimed call excluding input generation; it is not total process RSS or a concurrent-load benchmark.",
+  "cases": [
+    {
+      "candidates": 600,
+      "samples_seconds": [
+        0.008342582965269685,
+        0.00786220794543624,
+        0.008123792009428144,
+        0.007931792177259922,
+        0.007865832885727286,
+        0.0076700421050190926,
+        0.007835500175133348
+      ],
+      "median_seconds": 0.007865832885727286,
+      "sample_p95_seconds": 0.008276945678517222,
+      "ranking_traced_peak_bytes": 532458,
+      "result_ids_sha256": "7dc41c74422557f00e20a8ff53c4f92524356d42d0aaebc6772d4a7140db7bba"
+    },
+    {
+      "candidates": 3000,
+      "samples_seconds": [
+        0.03846858395263553,
+        0.038983959006145597,
+        0.03892895788885653,
+        0.03903279104270041,
+        0.03808458405546844,
+        0.03817166713997722,
+        0.04097574995830655
+      ],
+      "median_seconds": 0.03892895788885653,
+      "sample_p95_seconds": 0.04039286228362471,
+      "ranking_traced_peak_bytes": 2685050,
+      "result_ids_sha256": "dd8d2edd79e27370c72ae709cf3de3b4b10aa6ad17d0ddf770b850a3b50b2b8d"
+    }
+  ]
+}

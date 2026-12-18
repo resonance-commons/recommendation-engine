@@ -1,7 +1,7 @@
 """Transparent preference scoring followed by deterministic diversity reranking."""
 
 import unicodedata
-from collections import Counter
+from collections import Counter, defaultdict
 
 import numpy as np
 
@@ -149,32 +149,30 @@ def recommend(
                 "base": positive - 0.5 * negative + novelty,
             }
         )
+    # Stable ID order lets NumPy's first-maximum rule preserve score tie order.
+    # Cache only one redundancy maximum per candidate, never a C x C matrix.
+    pool.sort(key=lambda item: item["recording"]["recording_id"])
+    matrix = np.asarray([item["values"] for item in pool])
+    base = np.asarray([item["base"] for item in pool])
+    centers = np.asarray([item["centroid_index"] for item in pool], dtype=np.intp)
+    redundancy = np.zeros(len(pool))
+    active = np.ones(len(pool), dtype=bool)
+    artist_members = defaultdict(list)
+    group_members = defaultdict(list)
+    for index, item in enumerate(pool):
+        artist_members[item["artist"]].append(index)
+        group_members[item["group"]].append(index)
     selected = []
     counts = Counter()
     taste_counts = Counter()
-    groups = set()
-    while pool and len(selected) < top_k:
-        choices = []
-        for item in pool:
-            if counts[item["artist"]] >= max_per_artist or item["group"] in groups:
-                continue
-            redundancy = max(
-                (
-                    max(0.0, float(np.clip(item["values"] @ other["values"], -1, 1)))
-                    for other in selected
-                ),
-                default=0.0,
-            )
-            score = relevance_weight * item["base"] - (1 - relevance_weight) * redundancy
-            choices.append((score, item["recording"]["recording_id"], redundancy, item))
-        if not choices:
-            break
+    while active.any() and len(selected) < top_k:
+        eligible = np.flatnonzero(active)
         # A very old isolated like must not gain equal influence simply by
         # forming its own taste center. Allocate each next slot to the greatest
         # deficit against the profile's recency-weighted evidence shares.
         # Only currently feasible centers participate; artist/identity/source
         # constraints remain enforced when a center's candidates are exhausted.
-        eligible_centers = {choice[3]["centroid_index"] for choice in choices}
+        eligible_centers = np.unique(centers[eligible]).tolist()
         next_center = min(
             eligible_centers,
             key=lambda i: (
@@ -183,15 +181,22 @@ def recommend(
                 i,
             ),
         )
-        choices = [choice for choice in choices if choice[3]["centroid_index"] == next_center]
-        score, _, redundancy, item = min(choices, key=lambda choice: (-choice[0], choice[1]))
-        item["score"] = score
-        item["redundancy"] = redundancy
+        choices = eligible[centers[eligible] == next_center]
+        scores = relevance_weight * base[choices] - (1 - relevance_weight) * redundancy[choices]
+        best = int(np.argmax(scores))
+        index = choices[best]
+        item = pool[index]
+        item["score"] = float(scores[best])
+        item["redundancy"] = float(redundancy[index])
         selected.append(item)
         counts[item["artist"]] += 1
         taste_counts[item["centroid_index"]] += 1
-        groups.add(item["group"])
-        pool = [candidate for candidate in pool if candidate is not item]
+        active[group_members[item["group"]]] = False
+        if counts[item["artist"]] >= max_per_artist:
+            active[artist_members[item["artist"]]] = False
+        if active.any() and len(selected) < top_k:
+            # Each candidate/selected pair is evaluated once across the run.
+            np.maximum(redundancy, np.clip(matrix @ item["values"], 0, 1), out=redundancy)
     result = []
     for rank, item in enumerate(selected, 1):
         reasons = [
