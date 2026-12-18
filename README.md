@@ -20,7 +20,7 @@ The [contract](docs/contracts.md) is version 1.0.0. Candidates accept an array, 
 
 The default policy is transparent:
 
-1. Exclude explicit dislikes and positive seeds. Known duplicate groups of those items are also excluded when their seed/group mapping is present among candidates.
+1. Exclude explicit dislikes and positive seeds. Known duplicate groups in the profile’s optional `seed_recording_group_ids` and `excluded_recording_group_ids` are excluded even when retrieval has already removed the seed rows. Legacy profiles without those fields retain candidate-based group detection.
 2. Keep confirmed available recordings. `--include-unknown-availability` explicitly permits null availability; false is always excluded.
 3. Score best positive-centroid cosine affinity, subtract half of nonnegative negative-centroid affinity, and add +0.05 for an unseen recording.
 4. Greedily select by maximum marginal relevance: `relevance_weight * base_score - (1-relevance_weight) * nonnegative_redundancy`. Default relevance weight is 0.8. Cap each primary artist to two results and each known recording group to one. Stable IDs resolve score ties. Return fewer results when constraints exhaust the pool; do not silently relax them.

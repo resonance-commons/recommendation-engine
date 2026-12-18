@@ -91,6 +91,8 @@ def recommend(
         for r in documents
         if r["recording_id"] in excluded
     }
+    blocked_groups.update(_ids(profile, "seed_recording_group_ids"))
+    blocked_groups.update(_ids(profile, "excluded_recording_group_ids"))
     pool = []
     diagnostics = Counter()
     for recording in documents:

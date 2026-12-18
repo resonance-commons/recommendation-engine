@@ -104,6 +104,21 @@ def test_duplicate_ids_collapse_and_unknown_availability_requires_opt_in():
         recommend(profile(), [a, a | {"artists": ["Other"]}])
 
 
+def test_group_aliases_are_blocked_after_search_has_removed_seed_rows():
+    p = profile() | {
+        "seed_recording_group_ids": ["group:seed"],
+        "excluded_recording_group_ids": ["group:disliked"],
+    }
+    candidates = [
+        record("seed-reissue", [1, 0], recording_group_id="group:seed"),
+        record("disliked-reissue", [1, 0], recording_group_id="group:disliked"),
+        record("fresh", [0.9, 0.1], recording_group_id="group:fresh"),
+    ]
+    result = recommend(p, candidates)
+    assert [r["recording_id"] for r in result["recommendations"]] == ["fresh"]
+    assert result["diagnostics"]["excluded_or_seed"] == 2
+
+
 def test_cli_search_results_envelope(tmp_path):
     p = tmp_path / "profile.json"
     p.write_text(json.dumps(profile()))

@@ -19,7 +19,7 @@ recording_id is stable and opaque, never derived from ISRC alone. Multiple editi
 Events: like, dislike, play, skip, impression, playlist_add, not_now. not_now is neutral and not a dislike. Optional listened_seconds, duration_seconds. Each event may have event_id for idempotency. Explicit likes stronger than passive membership; homepage suggestions do NOT become taste signals. Skip without playback context is not a dislike. Profiles must support as_of cutoff; future events excluded.
 
 ## Taste profile
-{"schema_version":"1.0.0","space_id":"synthetic:v1","dimensions":3,"as_of":"2026-01-02T00:00:00Z","positive_centroids":[{"values":[1,0,0],"weight":1}],"negative_centroids":[],"seen_recording_ids":[],"excluded_recording_ids":[],"seed_recording_ids":["rec:id"]}
+{"schema_version":"1.0.0","space_id":"synthetic:v1","dimensions":3,"as_of":"2026-01-02T00:00:00Z","positive_centroids":[{"values":[1,0,0],"weight":1}],"negative_centroids":[],"seen_recording_ids":[],"excluded_recording_ids":[],"seed_recording_ids":["rec:id"],"seed_recording_group_ids":[],"excluded_recording_group_ids":[]}
 Zero/nonfinite centroids rejected. Other additive evidence/context fields allowed. No opaque pretrained personal model is necessary for the baseline.
 
 ## Search results
