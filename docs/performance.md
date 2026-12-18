@@ -1,8 +1,10 @@
 # Recommendation performance
 
-Version 0.2.1 preserves the 0.2.0 recency-weighted deficit allocation and MMR policy. The previous loop reevaluated each candidate's similarity with every previous selection at every step. The new implementation retains its maximum nonnegative redundancy and updates it once against the newly selected vector using NumPy. Active masks remove selected groups and saturated artists before choosing the next feasible taste center. Candidates are ordered by stable recording ID before native score selection to preserve exact score tie behavior.
+Version 0.2.1 preserves the 0.2.0 recency-weighted deficit allocation and MMR policy. The previous loop reevaluated each candidate's similarity with every previous selection at every step. The new implementation retains its maximum nonnegative redundancy and updates it once against the newly selected vector. Active masks remove selected groups and saturated artists before choosing the next feasible taste center. Candidates are ordered by stable recording ID before native score selection to preserve exact score tie behavior.
 
-For C validated candidates, D dimensions and K requested positions, redundancy work falls from O(CDK²) to O(CDK). Input validation/initial affinity scoring is unchanged. Working arrays occupy O(CD+C); the implementation does not build a C×C similarity matrix. Vectorization uses an extra contiguous vector matrix and artist/group membership maps, increasing working memory in exchange for much lower Python-loop overhead. Candidate generation remains the search component's responsibility; passing an entire global catalogue to the reranker is unnecessary.
+For C validated candidates, D dimensions and K requested positions, redundancy work falls from O(CDK²) to O(CDK). Input validation/initial affinity scoring is unchanged. Normalized candidate vectors occupy O(CD), with O(C) selection arrays and artist/group membership maps; no extra contiguous vector copy or C×C similarity matrix is built. The membership maps/arrays modestly increase working memory while eliminating repeated calculations and scalar clipping calls. Candidate generation remains the search component's responsibility; passing an entire global catalogue to the reranker is unnecessary.
+
+Pairwise dot products deliberately retain the original NumPy kernel. A first matrix-vector version passed on arm64 but Linux CI exposed different rounding of an exact cancellation, changing an ID tie in a zero-relevance case. Keeping pairwise dots and vectorizing clipping, maximum updates and selection fixes that regression without weakening the golden tests. This is a compatibility tradeoff, not an interchangeable arithmetic refactor.
 
 ## Measured evidence
 
@@ -10,8 +12,8 @@ Captured locally on 2026-12-18: CPython 3.12.14, NumPy 2.5.5, Darwin arm64, 18 r
 
 | Synthetic candidates, 12 dimensions, K=20 | Median before | Median after | Speedup | Traced peak before | Traced peak after |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 600 | 167.36 ms | 7.87 ms | 21.3× | 0.39 MiB | 0.51 MiB |
-| 3,000 | 900.93 ms | 38.93 ms | 23.1× | 2.15 MiB | 2.56 MiB |
+| 600 | 167.36 ms | 10.64 ms | 15.7× | 0.39 MiB | 0.46 MiB |
+| 3,000 | 900.93 ms | 52.49 ms | 17.2× | 2.15 MiB | 2.33 MiB |
 
 Selected ID hashes agree before/after for both cases. Raw samples, environment, sample p95 and checksums are in [before.json](benchmarks/before.json) and [after.json](benchmarks/after.json). These local synthetic microbenchmarks do not establish human relevance or concurrent service capacity. Seven samples do not establish a production p95 guarantee.
 
@@ -29,4 +31,4 @@ env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_TH
 
 The output path must not exist. Use `--sizes`, `--dimensions`, `--top-k` and `--repeats` to vary the workload. To compare with 0.2.0, run this same script against a separate checkout/environment at `da5fe135`; the script uses the unchanged public API. Golden fixtures must not be regenerated from an optimized implementation merely to make a failing compatibility test pass.
 
-Python remains responsible for policy and validation; NumPy owns bulk arithmetic. No additional runtime dependency, service, model or language is introduced. Before designing a shared online service, benchmark the intended end-to-end workload and concurrency, including retrieval, profile freshness, storage, CPU/thread budgets and failure handling. The local explorer remains a local snapshot application.
+Python remains responsible for policy and validation; NumPy owns numerical arithmetic. No additional runtime dependency, service, model or language is introduced. Before designing a shared online service, benchmark the intended end-to-end workload and concurrency, including retrieval, profile freshness, storage, CPU/thread budgets and failure handling. The local explorer remains a local snapshot application.

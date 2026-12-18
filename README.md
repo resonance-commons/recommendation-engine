@@ -40,7 +40,7 @@ See [initial verification evidence](docs/validation.md) for the exact local chec
 
 ## Performance in 0.2.1
 
-Diversification updates one cached redundancy maximum per candidate using a NumPy matrix-vector operation after each selection. Each candidate/selected pair is evaluated once; no all-pairs matrix is built. Recency-weighted allocation, artist/group constraints, score explanations and public schemas are preserved. Existing profiles/candidates remain usable, with no audio reanalysis or data migration. Floating-point values can differ at numerical roundoff from scalar kernels. See [performance evidence and reproduction](docs/performance.md) for measurements and limits.
+Diversification updates one cached redundancy maximum per candidate after each selection. Each candidate/selected pair is evaluated once with the original NumPy dot kernel, followed by vectorized updates and selection; no all-pairs matrix is built. Recency-weighted allocation, artist/group constraints, score explanations and public schemas are preserved. Existing profiles/candidates remain usable, with no audio reanalysis or data migration. See [performance evidence and reproduction](docs/performance.md) for measurements and numerical limits.
 
 ## Changes in 0.2.0
 

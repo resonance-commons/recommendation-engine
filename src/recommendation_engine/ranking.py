@@ -152,7 +152,7 @@ def recommend(
     # Stable ID order lets NumPy's first-maximum rule preserve score tie order.
     # Cache only one redundancy maximum per candidate, never a C x C matrix.
     pool.sort(key=lambda item: item["recording"]["recording_id"])
-    matrix = np.asarray([item["values"] for item in pool])
+    vectors = [item["values"] for item in pool]
     base = np.asarray([item["base"] for item in pool])
     centers = np.asarray([item["centroid_index"] for item in pool], dtype=np.intp)
     redundancy = np.zeros(len(pool))
@@ -196,7 +196,12 @@ def recommend(
             active[artist_members[item["artist"]]] = False
         if active.any() and len(selected) < top_k:
             # Each candidate/selected pair is evaluated once across the run.
-            np.maximum(redundancy, np.clip(matrix @ item["values"], 0, 1), out=redundancy)
+            # Keep the original pairwise dot kernel: BLAS matrix-vector kernels
+            # can round exact cancellations differently and change ID tie order.
+            similarities = np.fromiter(
+                (values @ item["values"] for values in vectors), dtype=np.float64, count=len(pool)
+            )
+            np.maximum(redundancy, np.clip(similarities, 0, 1), out=redundancy)
     result = []
     for rank, item in enumerate(selected, 1):
         reasons = [
