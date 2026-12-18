@@ -1,0 +1,2258 @@
+[
+  {
+    "name": "seed-7-relevance-0",
+    "seed": 7,
+    "options": {
+      "top_k": 40,
+      "relevance_weight": 0,
+      "max_per_artist": 1,
+      "include_unknown_availability": true
+    },
+    "expected": {
+      "schema_version": "1.0.0",
+      "space_id": "synthetic:compatibility:v1",
+      "dimensions": 3,
+      "recommendations": [
+        {
+          "recording_id": "synthetic:04",
+          "score": 0.0,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:19",
+          "score": -0.8528028654224415,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:15",
+          "score": 0.0,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:29",
+          "score": -0.09090909090909088,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:34",
+          "score": -0.4999999999999999,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:27",
+          "score": -0.9847319278346618,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:23",
+          "score": -0.8703882797784891,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:08",
+          "score": -0.9999999999999998,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:36",
+          "score": -0.9999999999999998,
+          "centroid_index": 0
+        }
+      ],
+      "policy": {
+        "relevance_weight": 0,
+        "max_per_artist": 1,
+        "availability": "include_unknown",
+        "scores_are_probabilities": false,
+        "taste_allocation": "recency_weighted_deficit_v1",
+        "positive_centroid_weights": [
+          0.6,
+          0.3,
+          0.09999999999999999
+        ],
+        "profile_as_of": "2026-12-18T00:00:00Z"
+      },
+      "diagnostics": {
+        "not_confirmed_available": 2,
+        "missing_embedding": 4,
+        "excluded_or_seed": 5,
+        "requested": 40,
+        "returned": 9,
+        "taste_allocations": [
+          6,
+          2,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "name": "seed-7-relevance-0.3",
+    "seed": 7,
+    "options": {
+      "top_k": 40,
+      "relevance_weight": 0.3,
+      "max_per_artist": 1,
+      "include_unknown_availability": true
+    },
+    "expected": {
+      "schema_version": "1.0.0",
+      "space_id": "synthetic:compatibility:v1",
+      "dimensions": 3,
+      "recommendations": [
+        {
+          "recording_id": "synthetic:35",
+          "score": 0.2411335084333227,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:19",
+          "score": 0.1774971447969591,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:04",
+          "score": -0.3698299714397448,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:09",
+          "score": 0.18668949751867267,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:31",
+          "score": -0.3852278437678808,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:27",
+          "score": -0.5056006187755249,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:20",
+          "score": -0.4728679656440356,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:12",
+          "score": -0.4878679656440356,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:36",
+          "score": -0.4878679656440356,
+          "centroid_index": 0
+        }
+      ],
+      "policy": {
+        "relevance_weight": 0.3,
+        "max_per_artist": 1,
+        "availability": "include_unknown",
+        "scores_are_probabilities": false,
+        "taste_allocation": "recency_weighted_deficit_v1",
+        "positive_centroid_weights": [
+          0.6,
+          0.3,
+          0.09999999999999999
+        ],
+        "profile_as_of": "2026-12-18T00:00:00Z"
+      },
+      "diagnostics": {
+        "not_confirmed_available": 2,
+        "missing_embedding": 4,
+        "excluded_or_seed": 5,
+        "requested": 40,
+        "returned": 9,
+        "taste_allocations": [
+          6,
+          2,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "name": "seed-7-relevance-0.8",
+    "seed": 7,
+    "options": {
+      "top_k": 40,
+      "relevance_weight": 0.8,
+      "max_per_artist": 1,
+      "include_unknown_availability": true
+    },
+    "expected": {
+      "schema_version": "1.0.0",
+      "space_id": "synthetic:compatibility:v1",
+      "dimensions": 3,
+      "recommendations": [
+        {
+          "recording_id": "synthetic:35",
+          "score": 0.6430226891555273,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:19",
+          "score": 0.6248408709737091,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:04",
+          "score": 0.4351248518647498,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:29",
+          "score": 0.5834559363250297,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:08",
+          "score": 0.40568542494923815,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:27",
+          "score": 0.2929515629897034,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:20",
+          "score": 0.40568542494923815,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:12",
+          "score": 0.3656854249492381,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:36",
+          "score": 0.3656854249492381,
+          "centroid_index": 0
+        }
+      ],
+      "policy": {
+        "relevance_weight": 0.8,
+        "max_per_artist": 1,
+        "availability": "include_unknown",
+        "scores_are_probabilities": false,
+        "taste_allocation": "recency_weighted_deficit_v1",
+        "positive_centroid_weights": [
+          0.6,
+          0.3,
+          0.09999999999999999
+        ],
+        "profile_as_of": "2026-12-18T00:00:00Z"
+      },
+      "diagnostics": {
+        "not_confirmed_available": 2,
+        "missing_embedding": 4,
+        "excluded_or_seed": 5,
+        "requested": 40,
+        "returned": 9,
+        "taste_allocations": [
+          6,
+          2,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "name": "seed-7-relevance-1",
+    "seed": 7,
+    "options": {
+      "top_k": 40,
+      "relevance_weight": 1,
+      "max_per_artist": 1,
+      "include_unknown_availability": true
+    },
+    "expected": {
+      "schema_version": "1.0.0",
+      "space_id": "synthetic:compatibility:v1",
+      "dimensions": 3,
+      "recommendations": [
+        {
+          "recording_id": "synthetic:35",
+          "score": 0.8037783614444091,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:19",
+          "score": 0.8037783614444091,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:04",
+          "score": 0.7571067811865475,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:29",
+          "score": 0.7520471931335598,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:08",
+          "score": 0.7571067811865475,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:27",
+          "score": 0.6123724356957946,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:20",
+          "score": 0.7571067811865475,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:12",
+          "score": 0.7071067811865475,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:36",
+          "score": 0.7071067811865475,
+          "centroid_index": 0
+        }
+      ],
+      "policy": {
+        "relevance_weight": 1,
+        "max_per_artist": 1,
+        "availability": "include_unknown",
+        "scores_are_probabilities": false,
+        "taste_allocation": "recency_weighted_deficit_v1",
+        "positive_centroid_weights": [
+          0.6,
+          0.3,
+          0.09999999999999999
+        ],
+        "profile_as_of": "2026-12-18T00:00:00Z"
+      },
+      "diagnostics": {
+        "not_confirmed_available": 2,
+        "missing_embedding": 4,
+        "excluded_or_seed": 5,
+        "requested": 40,
+        "returned": 9,
+        "taste_allocations": [
+          6,
+          2,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "name": "seed-19-relevance-0",
+    "seed": 19,
+    "options": {
+      "top_k": 40,
+      "relevance_weight": 0,
+      "max_per_artist": 1,
+      "include_unknown_availability": true
+    },
+    "expected": {
+      "schema_version": "1.0.0",
+      "space_id": "synthetic:compatibility:v1",
+      "dimensions": 3,
+      "recommendations": [
+        {
+          "recording_id": "synthetic:04",
+          "score": 0.0,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:17",
+          "score": -0.6708203932499368,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:27",
+          "score": -0.18898223650461365,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:09",
+          "score": 0.0,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:30",
+          "score": -0.8528028654224415,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:37",
+          "score": -0.9036961141150639,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:23",
+          "score": -0.9733285267845752,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:12",
+          "score": -0.9999999999999998,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:32",
+          "score": -0.9999999999999998,
+          "centroid_index": 0
+        }
+      ],
+      "policy": {
+        "relevance_weight": 0,
+        "max_per_artist": 1,
+        "availability": "include_unknown",
+        "scores_are_probabilities": false,
+        "taste_allocation": "recency_weighted_deficit_v1",
+        "positive_centroid_weights": [
+          0.6,
+          0.3,
+          0.09999999999999999
+        ],
+        "profile_as_of": "2026-12-18T00:00:00Z"
+      },
+      "diagnostics": {
+        "not_confirmed_available": 2,
+        "excluded_or_seed": 5,
+        "missing_embedding": 4,
+        "requested": 40,
+        "returned": 9,
+        "taste_allocations": [
+          6,
+          2,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "name": "seed-19-relevance-0.3",
+    "seed": 19,
+    "options": {
+      "top_k": 40,
+      "relevance_weight": 0.3,
+      "max_per_artist": 1,
+      "include_unknown_availability": true
+    },
+    "expected": {
+      "schema_version": "1.0.0",
+      "space_id": "synthetic:compatibility:v1",
+      "dimensions": 3,
+      "recommendations": [
+        {
+          "recording_id": "synthetic:04",
+          "score": 0.22713203435596424,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:17",
+          "score": -0.21740345076232725,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:27",
+          "score": 0.06815836588108873,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:34",
+          "score": 0.17713203435596425,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:30",
+          "score": -0.3708284973623863,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:37",
+          "score": -0.43387554917180626,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:08",
+          "score": -0.4728679656440356,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:20",
+          "score": -0.4728679656440356,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:12",
+          "score": -0.4878679656440356,
+          "centroid_index": 0
+        }
+      ],
+      "policy": {
+        "relevance_weight": 0.3,
+        "max_per_artist": 1,
+        "availability": "include_unknown",
+        "scores_are_probabilities": false,
+        "taste_allocation": "recency_weighted_deficit_v1",
+        "positive_centroid_weights": [
+          0.6,
+          0.3,
+          0.09999999999999999
+        ],
+        "profile_as_of": "2026-12-18T00:00:00Z"
+      },
+      "diagnostics": {
+        "not_confirmed_available": 2,
+        "excluded_or_seed": 5,
+        "missing_embedding": 4,
+        "requested": 40,
+        "returned": 9,
+        "taste_allocations": [
+          6,
+          2,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "name": "seed-19-relevance-0.8",
+    "seed": 19,
+    "options": {
+      "top_k": 40,
+      "relevance_weight": 0.8,
+      "max_per_artist": 1,
+      "include_unknown_availability": true
+    },
+    "expected": {
+      "schema_version": "1.0.0",
+      "space_id": "synthetic:compatibility:v1",
+      "dimensions": 3,
+      "recommendations": [
+        {
+          "recording_id": "synthetic:04",
+          "score": 0.605685424949238,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:17",
+          "score": 0.5382914533836886,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:27",
+          "score": 0.49672603652392605,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:21",
+          "score": 0.4853607473672005,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:30",
+          "score": 0.432462116071039,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:37",
+          "score": 0.349158725733623,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:08",
+          "score": 0.40568542494923815,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:32",
+          "score": 0.40568542494923815,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:12",
+          "score": 0.3656854249492381,
+          "centroid_index": 0
+        }
+      ],
+      "policy": {
+        "relevance_weight": 0.8,
+        "max_per_artist": 1,
+        "availability": "include_unknown",
+        "scores_are_probabilities": false,
+        "taste_allocation": "recency_weighted_deficit_v1",
+        "positive_centroid_weights": [
+          0.6,
+          0.3,
+          0.09999999999999999
+        ],
+        "profile_as_of": "2026-12-18T00:00:00Z"
+      },
+      "diagnostics": {
+        "not_confirmed_available": 2,
+        "excluded_or_seed": 5,
+        "missing_embedding": 4,
+        "requested": 40,
+        "returned": 9,
+        "taste_allocations": [
+          6,
+          2,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "name": "seed-19-relevance-1",
+    "seed": 19,
+    "options": {
+      "top_k": 40,
+      "relevance_weight": 1,
+      "max_per_artist": 1,
+      "include_unknown_availability": true
+    },
+    "expected": {
+      "schema_version": "1.0.0",
+      "space_id": "synthetic:compatibility:v1",
+      "dimensions": 3,
+      "recommendations": [
+        {
+          "recording_id": "synthetic:04",
+          "score": 0.7571067811865475,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:17",
+          "score": 0.8405694150420948,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:08",
+          "score": 0.7571067811865475,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:21",
+          "score": 0.7020471931335598,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:28",
+          "score": 0.7571067811865475,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:37",
+          "score": 0.6623724356957946,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:32",
+          "score": 0.7571067811865475,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:12",
+          "score": 0.7071067811865475,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:24",
+          "score": 0.7071067811865475,
+          "centroid_index": 0
+        }
+      ],
+      "policy": {
+        "relevance_weight": 1,
+        "max_per_artist": 1,
+        "availability": "include_unknown",
+        "scores_are_probabilities": false,
+        "taste_allocation": "recency_weighted_deficit_v1",
+        "positive_centroid_weights": [
+          0.6,
+          0.3,
+          0.09999999999999999
+        ],
+        "profile_as_of": "2026-12-18T00:00:00Z"
+      },
+      "diagnostics": {
+        "not_confirmed_available": 2,
+        "excluded_or_seed": 5,
+        "missing_embedding": 4,
+        "requested": 40,
+        "returned": 9,
+        "taste_allocations": [
+          6,
+          2,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "name": "seed-43-relevance-0",
+    "seed": 43,
+    "options": {
+      "top_k": 40,
+      "relevance_weight": 0,
+      "max_per_artist": 1,
+      "include_unknown_availability": true
+    },
+    "expected": {
+      "schema_version": "1.0.0",
+      "space_id": "synthetic:compatibility:v1",
+      "dimensions": 3,
+      "recommendations": [
+        {
+          "recording_id": "synthetic:04",
+          "score": 0.0,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:18",
+          "score": -0.8528028654224415,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:09",
+          "score": 0.0,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:23",
+          "score": 0.0,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:35",
+          "score": -0.8528028654224415,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:25",
+          "score": -0.8703882797784891,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:14",
+          "score": -0.9271726499455307,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:38",
+          "score": -0.7745966692414834,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:31",
+          "score": -0.9733285267845752,
+          "centroid_index": 0
+        }
+      ],
+      "policy": {
+        "relevance_weight": 0,
+        "max_per_artist": 1,
+        "availability": "include_unknown",
+        "scores_are_probabilities": false,
+        "taste_allocation": "recency_weighted_deficit_v1",
+        "positive_centroid_weights": [
+          0.6,
+          0.3,
+          0.09999999999999999
+        ],
+        "profile_as_of": "2026-12-18T00:00:00Z"
+      },
+      "diagnostics": {
+        "missing_embedding": 4,
+        "not_confirmed_available": 2,
+        "excluded_or_seed": 5,
+        "requested": 40,
+        "returned": 9,
+        "taste_allocations": [
+          6,
+          1,
+          2
+        ]
+      }
+    }
+  },
+  {
+    "name": "seed-43-relevance-0.3",
+    "seed": 43,
+    "options": {
+      "top_k": 40,
+      "relevance_weight": 0.3,
+      "max_per_artist": 1,
+      "include_unknown_availability": true
+    },
+    "expected": {
+      "schema_version": "1.0.0",
+      "space_id": "synthetic:compatibility:v1",
+      "dimensions": 3,
+      "recommendations": [
+        {
+          "recording_id": "synthetic:35",
+          "score": 0.2411335084333227,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:18",
+          "score": -0.21932103702122263,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:07",
+          "score": -0.0034096619496990777,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:23",
+          "score": 0.2325229500901604,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:27",
+          "score": -0.36363014338344785,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:08",
+          "score": -0.3698299714397448,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:28",
+          "score": -0.4728679656440356,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:38",
+          "score": -0.3688712345691644,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:12",
+          "score": -0.4878679656440356,
+          "centroid_index": 0
+        }
+      ],
+      "policy": {
+        "relevance_weight": 0.3,
+        "max_per_artist": 1,
+        "availability": "include_unknown",
+        "scores_are_probabilities": false,
+        "taste_allocation": "recency_weighted_deficit_v1",
+        "positive_centroid_weights": [
+          0.6,
+          0.3,
+          0.09999999999999999
+        ],
+        "profile_as_of": "2026-12-18T00:00:00Z"
+      },
+      "diagnostics": {
+        "missing_embedding": 4,
+        "not_confirmed_available": 2,
+        "excluded_or_seed": 5,
+        "requested": 40,
+        "returned": 9,
+        "taste_allocations": [
+          6,
+          1,
+          2
+        ]
+      }
+    }
+  },
+  {
+    "name": "seed-43-relevance-0.8",
+    "seed": 43,
+    "options": {
+      "top_k": 40,
+      "relevance_weight": 0.8,
+      "max_per_artist": 1,
+      "include_unknown_availability": true
+    },
+    "expected": {
+      "schema_version": "1.0.0",
+      "space_id": "synthetic:compatibility:v1",
+      "dimensions": 3,
+      "recommendations": [
+        {
+          "recording_id": "synthetic:35",
+          "score": 0.6430226891555273,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:18",
+          "score": 0.47574996188280005,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:04",
+          "score": 0.4351248518647498,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:23",
+          "score": 0.6200612002404279,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:08",
+          "score": 0.40568542494923815,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:28",
+          "score": 0.40568542494923815,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:27",
+          "score": 0.40559080958078797,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:38",
+          "score": 0.30733782321803393,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:12",
+          "score": 0.3656854249492381,
+          "centroid_index": 0
+        }
+      ],
+      "policy": {
+        "relevance_weight": 0.8,
+        "max_per_artist": 1,
+        "availability": "include_unknown",
+        "scores_are_probabilities": false,
+        "taste_allocation": "recency_weighted_deficit_v1",
+        "positive_centroid_weights": [
+          0.6,
+          0.3,
+          0.09999999999999999
+        ],
+        "profile_as_of": "2026-12-18T00:00:00Z"
+      },
+      "diagnostics": {
+        "missing_embedding": 4,
+        "not_confirmed_available": 2,
+        "excluded_or_seed": 5,
+        "requested": 40,
+        "returned": 9,
+        "taste_allocations": [
+          6,
+          1,
+          2
+        ]
+      }
+    }
+  },
+  {
+    "name": "seed-43-relevance-1",
+    "seed": 43,
+    "options": {
+      "top_k": 40,
+      "relevance_weight": 1,
+      "max_per_artist": 1,
+      "include_unknown_availability": true
+    },
+    "expected": {
+      "schema_version": "1.0.0",
+      "space_id": "synthetic:compatibility:v1",
+      "dimensions": 3,
+      "recommendations": [
+        {
+          "recording_id": "synthetic:35",
+          "score": 0.8037783614444091,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:18",
+          "score": 0.753778361444409,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:04",
+          "score": 0.7571067811865475,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:23",
+          "score": 0.7750765003005348,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:08",
+          "score": 0.7571067811865475,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:28",
+          "score": 0.7571067811865475,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:12",
+          "score": 0.7071067811865475,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:38",
+          "score": 0.5778214463329132,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:24",
+          "score": 0.7071067811865475,
+          "centroid_index": 0
+        }
+      ],
+      "policy": {
+        "relevance_weight": 1,
+        "max_per_artist": 1,
+        "availability": "include_unknown",
+        "scores_are_probabilities": false,
+        "taste_allocation": "recency_weighted_deficit_v1",
+        "positive_centroid_weights": [
+          0.6,
+          0.3,
+          0.09999999999999999
+        ],
+        "profile_as_of": "2026-12-18T00:00:00Z"
+      },
+      "diagnostics": {
+        "missing_embedding": 4,
+        "not_confirmed_available": 2,
+        "excluded_or_seed": 5,
+        "requested": 40,
+        "returned": 9,
+        "taste_allocations": [
+          6,
+          1,
+          2
+        ]
+      }
+    }
+  },
+  {
+    "name": "seed-83-relevance-0",
+    "seed": 83,
+    "options": {
+      "top_k": 40,
+      "relevance_weight": 0,
+      "max_per_artist": 1,
+      "include_unknown_availability": true
+    },
+    "expected": {
+      "schema_version": "1.0.0",
+      "space_id": "synthetic:compatibility:v1",
+      "dimensions": 3,
+      "recommendations": [
+        {
+          "recording_id": "synthetic:04",
+          "score": 0.0,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:14",
+          "score": -0.18898223650461365,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:37",
+          "score": 0.0,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:09",
+          "score": -0.2182178902359924,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:35",
+          "score": -0.6324555320336758,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:29",
+          "score": -0.8366600265340756,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:18",
+          "score": -0.9899494936611665,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:20",
+          "score": -0.9999999999999998,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:25",
+          "score": -0.9438798074485388,
+          "centroid_index": 1
+        }
+      ],
+      "policy": {
+        "relevance_weight": 0,
+        "max_per_artist": 1,
+        "availability": "include_unknown",
+        "scores_are_probabilities": false,
+        "taste_allocation": "recency_weighted_deficit_v1",
+        "positive_centroid_weights": [
+          0.6,
+          0.3,
+          0.09999999999999999
+        ],
+        "profile_as_of": "2026-12-18T00:00:00Z"
+      },
+      "diagnostics": {
+        "missing_embedding": 4,
+        "not_confirmed_available": 2,
+        "excluded_or_seed": 5,
+        "requested": 40,
+        "returned": 9,
+        "taste_allocations": [
+          5,
+          3,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "name": "seed-83-relevance-0.3",
+    "seed": 83,
+    "options": {
+      "top_k": 40,
+      "relevance_weight": 0.3,
+      "max_per_artist": 1,
+      "include_unknown_availability": true
+    },
+    "expected": {
+      "schema_version": "1.0.0",
+      "space_id": "synthetic:compatibility:v1",
+      "dimensions": 3,
+      "recommendations": [
+        {
+          "recording_id": "synthetic:18",
+          "score": 0.23717082451262841,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:14",
+          "score": 0.21544593143431828,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:04",
+          "score": -0.24244224091899147,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:27",
+          "score": 0.16213203435596424,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:37",
+          "score": -0.2788580259563821,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:29",
+          "score": -0.36941590059887175,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:34",
+          "score": -0.43455406856568174,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:08",
+          "score": -0.4728679656440356,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:20",
+          "score": -0.4728679656440356,
+          "centroid_index": 0
+        }
+      ],
+      "policy": {
+        "relevance_weight": 0.3,
+        "max_per_artist": 1,
+        "availability": "include_unknown",
+        "scores_are_probabilities": false,
+        "taste_allocation": "recency_weighted_deficit_v1",
+        "positive_centroid_weights": [
+          0.6,
+          0.3,
+          0.09999999999999999
+        ],
+        "profile_as_of": "2026-12-18T00:00:00Z"
+      },
+      "diagnostics": {
+        "missing_embedding": 4,
+        "not_confirmed_available": 2,
+        "excluded_or_seed": 5,
+        "requested": 40,
+        "returned": 9,
+        "taste_allocations": [
+          6,
+          2,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "name": "seed-83-relevance-0.8",
+    "seed": 83,
+    "options": {
+      "top_k": 40,
+      "relevance_weight": 0.8,
+      "max_per_artist": 1,
+      "include_unknown_availability": true
+    },
+    "expected": {
+      "schema_version": "1.0.0",
+      "space_id": "synthetic:compatibility:v1",
+      "dimensions": 3,
+      "recommendations": [
+        {
+          "recording_id": "synthetic:18",
+          "score": 0.6324555320336759,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:14",
+          "score": 0.5745224838248488,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:04",
+          "score": 0.4715213462992507,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:09",
+          "score": 0.4858774287948074,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:20",
+          "score": 0.40568542494923815,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:25",
+          "score": 0.47246211607103905,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:28",
+          "score": 0.40568542494923815,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:32",
+          "score": 0.40568542494923815,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:38",
+          "score": 0.15228213939013072,
+          "centroid_index": 1
+        }
+      ],
+      "policy": {
+        "relevance_weight": 0.8,
+        "max_per_artist": 1,
+        "availability": "include_unknown",
+        "scores_are_probabilities": false,
+        "taste_allocation": "recency_weighted_deficit_v1",
+        "positive_centroid_weights": [
+          0.6,
+          0.3,
+          0.09999999999999999
+        ],
+        "profile_as_of": "2026-12-18T00:00:00Z"
+      },
+      "diagnostics": {
+        "missing_embedding": 4,
+        "not_confirmed_available": 2,
+        "excluded_or_seed": 5,
+        "requested": 40,
+        "returned": 9,
+        "taste_allocations": [
+          5,
+          3,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "name": "seed-83-relevance-1",
+    "seed": 83,
+    "options": {
+      "top_k": 40,
+      "relevance_weight": 1,
+      "max_per_artist": 1,
+      "include_unknown_availability": true
+    },
+    "expected": {
+      "schema_version": "1.0.0",
+      "space_id": "synthetic:compatibility:v1",
+      "dimensions": 3,
+      "recommendations": [
+        {
+          "recording_id": "synthetic:18",
+          "score": 0.7905694150420948,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:25",
+          "score": 0.8037783614444091,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:04",
+          "score": 0.7571067811865475,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:31",
+          "score": 0.7119012585525073,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:08",
+          "score": 0.7571067811865475,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:14",
+          "score": 0.718153104781061,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:20",
+          "score": 0.7571067811865475,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:32",
+          "score": 0.7571067811865475,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:38",
+          "score": 0.4035533905932737,
+          "centroid_index": 1
+        }
+      ],
+      "policy": {
+        "relevance_weight": 1,
+        "max_per_artist": 1,
+        "availability": "include_unknown",
+        "scores_are_probabilities": false,
+        "taste_allocation": "recency_weighted_deficit_v1",
+        "positive_centroid_weights": [
+          0.6,
+          0.3,
+          0.09999999999999999
+        ],
+        "profile_as_of": "2026-12-18T00:00:00Z"
+      },
+      "diagnostics": {
+        "missing_embedding": 4,
+        "not_confirmed_available": 2,
+        "excluded_or_seed": 5,
+        "requested": 40,
+        "returned": 9,
+        "taste_allocations": [
+          5,
+          3,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "name": "dim-12-seed-42-relevance-0.3",
+    "dimensions": 12,
+    "seed": 42,
+    "options": {
+      "top_k": 40,
+      "relevance_weight": 0.3,
+      "max_per_artist": 2,
+      "include_unknown_availability": false
+    },
+    "expected": {
+      "schema_version": "1.0.0",
+      "space_id": "synthetic:compatibility:v1",
+      "dimensions": 12,
+      "recommendations": [
+        {
+          "recording_id": "synthetic:04",
+          "score": 0.22713203435596424,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:31",
+          "score": 0.06240462027435175,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:15",
+          "score": 0.02611164839335467,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:29",
+          "score": 0.0954819674395615,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:25",
+          "score": -0.08161225349589407,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:17",
+          "score": -0.12213572348978376,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:34",
+          "score": -0.13578707644968258,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:19",
+          "score": -0.1486358902836893,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:38",
+          "score": -0.17271485730912622,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:09",
+          "score": -0.25325430121119,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:37",
+          "score": -0.08372274722635105,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:20",
+          "score": -0.4728679656440356,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:32",
+          "score": -0.4728679656440356,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:12",
+          "score": -0.4878679656440356,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:23",
+          "score": -0.4214439778936304,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:27",
+          "score": -0.5015484045822869,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:06",
+          "score": -0.4761258455796167,
+          "centroid_index": 2
+        }
+      ],
+      "policy": {
+        "relevance_weight": 0.3,
+        "max_per_artist": 2,
+        "availability": "confirmed_only",
+        "scores_are_probabilities": false,
+        "taste_allocation": "recency_weighted_deficit_v1",
+        "positive_centroid_weights": [
+          0.6,
+          0.3,
+          0.09999999999999999
+        ],
+        "profile_as_of": "2026-12-18T00:00:00Z"
+      },
+      "diagnostics": {
+        "not_confirmed_available": 7,
+        "excluded_or_seed": 5,
+        "missing_embedding": 4,
+        "requested": 40,
+        "returned": 17,
+        "taste_allocations": [
+          11,
+          2,
+          4
+        ]
+      }
+    }
+  },
+  {
+    "name": "dim-12-seed-42-relevance-0.8",
+    "dimensions": 12,
+    "seed": 42,
+    "options": {
+      "top_k": 40,
+      "relevance_weight": 0.8,
+      "max_per_artist": 2,
+      "include_unknown_availability": false
+    },
+    "expected": {
+      "schema_version": "1.0.0",
+      "space_id": "synthetic:compatibility:v1",
+      "dimensions": 12,
+      "recommendations": [
+        {
+          "recording_id": "synthetic:04",
+          "score": 0.605685424949238,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:31",
+          "score": 0.30434663549866603,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:08",
+          "score": 0.40568542494923815,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:29",
+          "score": 0.2955577964141052,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:16",
+          "score": 0.40568542494923815,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:20",
+          "score": 0.40568542494923815,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:32",
+          "score": 0.40568542494923815,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:37",
+          "score": 0.20226957236713536,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:12",
+          "score": 0.3656854249492381,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:24",
+          "score": 0.3656854249492381,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:19",
+          "score": 0.1626546202851091,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:23",
+          "score": 0.013678248494480308,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:38",
+          "score": 0.11677731636528924,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:34",
+          "score": -0.0483883476483184,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:15",
+          "score": -0.05802588531856592,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:06",
+          "score": -0.1451704466456669,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:27",
+          "score": -0.14329954416636764,
+          "centroid_index": 0
+        }
+      ],
+      "policy": {
+        "relevance_weight": 0.8,
+        "max_per_artist": 2,
+        "availability": "confirmed_only",
+        "scores_are_probabilities": false,
+        "taste_allocation": "recency_weighted_deficit_v1",
+        "positive_centroid_weights": [
+          0.6,
+          0.3,
+          0.09999999999999999
+        ],
+        "profile_as_of": "2026-12-18T00:00:00Z"
+      },
+      "diagnostics": {
+        "not_confirmed_available": 7,
+        "excluded_or_seed": 5,
+        "missing_embedding": 4,
+        "requested": 40,
+        "returned": 17,
+        "taste_allocations": [
+          12,
+          1,
+          4
+        ]
+      }
+    }
+  },
+  {
+    "name": "dim-12-seed-83-relevance-0.3",
+    "dimensions": 12,
+    "seed": 83,
+    "options": {
+      "top_k": 40,
+      "relevance_weight": 0.3,
+      "max_per_artist": 1,
+      "include_unknown_availability": true
+    },
+    "expected": {
+      "schema_version": "1.0.0",
+      "space_id": "synthetic:compatibility:v1",
+      "dimensions": 12,
+      "recommendations": [
+        {
+          "recording_id": "synthetic:04",
+          "score": 0.22713203435596424,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:37",
+          "score": 0.12838934190276816,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:14",
+          "score": 0.0033875703016837677,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:09",
+          "score": -0.06500834493965099,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:31",
+          "score": -0.11576988622695174,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:35",
+          "score": -0.21236183648849055,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:23",
+          "score": -0.18417126294626018,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:19",
+          "score": -0.20648112200173482,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:25",
+          "score": -0.27920579392991923,
+          "centroid_index": 0
+        }
+      ],
+      "policy": {
+        "relevance_weight": 0.3,
+        "max_per_artist": 1,
+        "availability": "include_unknown",
+        "scores_are_probabilities": false,
+        "taste_allocation": "recency_weighted_deficit_v1",
+        "positive_centroid_weights": [
+          0.6,
+          0.3,
+          0.09999999999999999
+        ],
+        "profile_as_of": "2026-12-18T00:00:00Z"
+      },
+      "diagnostics": {
+        "not_confirmed_available": 2,
+        "missing_embedding": 4,
+        "excluded_or_seed": 5,
+        "requested": 40,
+        "returned": 9,
+        "taste_allocations": [
+          6,
+          2,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "name": "dim-12-seed-83-relevance-0.8",
+    "dimensions": 12,
+    "seed": 83,
+    "options": {
+      "top_k": 40,
+      "relevance_weight": 0.8,
+      "max_per_artist": 1,
+      "include_unknown_availability": true
+    },
+    "expected": {
+      "schema_version": "1.0.0",
+      "space_id": "synthetic:compatibility:v1",
+      "dimensions": 12,
+      "recommendations": [
+        {
+          "recording_id": "synthetic:04",
+          "score": 0.605685424949238,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:37",
+          "score": 0.3423715784073818,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:08",
+          "score": 0.40568542494923815,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:30",
+          "score": 0.1974121471402629,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:16",
+          "score": 0.40568542494923815,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:35",
+          "score": 0.14827920745781198,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:20",
+          "score": 0.40568542494923815,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:12",
+          "score": 0.3656854249492381,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:24",
+          "score": 0.3656854249492381,
+          "centroid_index": 0
+        }
+      ],
+      "policy": {
+        "relevance_weight": 0.8,
+        "max_per_artist": 1,
+        "availability": "include_unknown",
+        "scores_are_probabilities": false,
+        "taste_allocation": "recency_weighted_deficit_v1",
+        "positive_centroid_weights": [
+          0.6,
+          0.3,
+          0.09999999999999999
+        ],
+        "profile_as_of": "2026-12-18T00:00:00Z"
+      },
+      "diagnostics": {
+        "not_confirmed_available": 2,
+        "missing_embedding": 4,
+        "excluded_or_seed": 5,
+        "requested": 40,
+        "returned": 9,
+        "taste_allocations": [
+          6,
+          2,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "name": "dim-128-seed-42-relevance-0.3",
+    "dimensions": 128,
+    "seed": 42,
+    "options": {
+      "top_k": 40,
+      "relevance_weight": 0.3,
+      "max_per_artist": 2,
+      "include_unknown_availability": false
+    },
+    "expected": {
+      "schema_version": "1.0.0",
+      "space_id": "synthetic:compatibility:v1",
+      "dimensions": 128,
+      "recommendations": [
+        {
+          "recording_id": "synthetic:04",
+          "score": 0.22713203435596424,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:06",
+          "score": 0.01911432348716079,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:23",
+          "score": 0.005662403126566403,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:25",
+          "score": 0.04351759127360151,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:27",
+          "score": -0.004006668897546188,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:38",
+          "score": -0.03608845878382666,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:19",
+          "score": -0.010455560174117667,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:08",
+          "score": -0.4728679656440356,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:16",
+          "score": -0.4728679656440356,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:20",
+          "score": -0.4728679656440356,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:29",
+          "score": -0.023173308611374406,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:32",
+          "score": -0.4728679656440356,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:12",
+          "score": -0.4878679656440356,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:36",
+          "score": -0.4878679656440356,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:34",
+          "score": -0.04934134046665282,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:30",
+          "score": -0.07189779369196227,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:15",
+          "score": -0.07424033739612859,
+          "centroid_index": 2
+        }
+      ],
+      "policy": {
+        "relevance_weight": 0.3,
+        "max_per_artist": 2,
+        "availability": "confirmed_only",
+        "scores_are_probabilities": false,
+        "taste_allocation": "recency_weighted_deficit_v1",
+        "positive_centroid_weights": [
+          0.6,
+          0.3,
+          0.09999999999999999
+        ],
+        "profile_as_of": "2026-12-18T00:00:00Z"
+      },
+      "diagnostics": {
+        "not_confirmed_available": 7,
+        "excluded_or_seed": 5,
+        "missing_embedding": 4,
+        "requested": 40,
+        "returned": 17,
+        "taste_allocations": [
+          10,
+          2,
+          5
+        ]
+      }
+    }
+  },
+  {
+    "name": "dim-128-seed-42-relevance-0.8",
+    "dimensions": 128,
+    "seed": 42,
+    "options": {
+      "top_k": 40,
+      "relevance_weight": 0.8,
+      "max_per_artist": 2,
+      "include_unknown_availability": false
+    },
+    "expected": {
+      "schema_version": "1.0.0",
+      "space_id": "synthetic:compatibility:v1",
+      "dimensions": 128,
+      "recommendations": [
+        {
+          "recording_id": "synthetic:04",
+          "score": 0.605685424949238,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:06",
+          "score": 0.10658891632126209,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:08",
+          "score": 0.40568542494923815,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:25",
+          "score": 0.11604691006293738,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:16",
+          "score": 0.40568542494923815,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:38",
+          "score": 0.0853445270972205,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:20",
+          "score": 0.40568542494923815,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:32",
+          "score": 0.40568542494923815,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:12",
+          "score": 0.3656854249492381,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:36",
+          "score": 0.3656854249492381,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:34",
+          "score": 0.1120582286545986,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:19",
+          "score": 0.1259828699265188,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:27",
+          "score": 0.09426185889779691,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:23",
+          "score": 0.0555250802828158,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:29",
+          "score": 0.0734402529908322,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:31",
+          "score": 0.03537718291812853,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:15",
+          "score": -0.04344626805477568,
+          "centroid_index": 2
+        }
+      ],
+      "policy": {
+        "relevance_weight": 0.8,
+        "max_per_artist": 2,
+        "availability": "confirmed_only",
+        "scores_are_probabilities": false,
+        "taste_allocation": "recency_weighted_deficit_v1",
+        "positive_centroid_weights": [
+          0.6,
+          0.3,
+          0.09999999999999999
+        ],
+        "profile_as_of": "2026-12-18T00:00:00Z"
+      },
+      "diagnostics": {
+        "not_confirmed_available": 7,
+        "excluded_or_seed": 5,
+        "missing_embedding": 4,
+        "requested": 40,
+        "returned": 17,
+        "taste_allocations": [
+          10,
+          2,
+          5
+        ]
+      }
+    }
+  },
+  {
+    "name": "dim-128-seed-83-relevance-0.3",
+    "dimensions": 128,
+    "seed": 83,
+    "options": {
+      "top_k": 40,
+      "relevance_weight": 0.3,
+      "max_per_artist": 1,
+      "include_unknown_availability": true
+    },
+    "expected": {
+      "schema_version": "1.0.0",
+      "space_id": "synthetic:compatibility:v1",
+      "dimensions": 128,
+      "recommendations": [
+        {
+          "recording_id": "synthetic:04",
+          "score": 0.22713203435596424,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:19",
+          "score": 0.04270542579237661,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:23",
+          "score": 0.05327189300063061,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:27",
+          "score": -0.014710909633393403,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:31",
+          "score": 0.04136248650982481,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:37",
+          "score": -0.049451767596496284,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:34",
+          "score": -0.004265400072757455,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:09",
+          "score": -0.05519164777210934,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:14",
+          "score": -0.06926800419145071,
+          "centroid_index": 0
+        }
+      ],
+      "policy": {
+        "relevance_weight": 0.3,
+        "max_per_artist": 1,
+        "availability": "include_unknown",
+        "scores_are_probabilities": false,
+        "taste_allocation": "recency_weighted_deficit_v1",
+        "positive_centroid_weights": [
+          0.6,
+          0.3,
+          0.09999999999999999
+        ],
+        "profile_as_of": "2026-12-18T00:00:00Z"
+      },
+      "diagnostics": {
+        "missing_embedding": 4,
+        "not_confirmed_available": 2,
+        "excluded_or_seed": 5,
+        "requested": 40,
+        "returned": 9,
+        "taste_allocations": [
+          6,
+          2,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "name": "dim-128-seed-83-relevance-0.8",
+    "dimensions": 128,
+    "seed": 83,
+    "options": {
+      "top_k": 40,
+      "relevance_weight": 0.8,
+      "max_per_artist": 1,
+      "include_unknown_availability": true
+    },
+    "expected": {
+      "schema_version": "1.0.0",
+      "space_id": "synthetic:compatibility:v1",
+      "dimensions": 128,
+      "recommendations": [
+        {
+          "recording_id": "synthetic:04",
+          "score": 0.605685424949238,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:19",
+          "score": 0.11388113544633763,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:08",
+          "score": 0.40568542494923815,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:27",
+          "score": 0.016954229516221088,
+          "centroid_index": 2
+        },
+        {
+          "recording_id": "synthetic:20",
+          "score": 0.40568542494923815,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:29",
+          "score": 0.07218902937993983,
+          "centroid_index": 1
+        },
+        {
+          "recording_id": "synthetic:32",
+          "score": 0.40568542494923815,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:12",
+          "score": 0.3656854249492381,
+          "centroid_index": 0
+        },
+        {
+          "recording_id": "synthetic:37",
+          "score": 0.06795045808756345,
+          "centroid_index": 1
+        }
+      ],
+      "policy": {
+        "relevance_weight": 0.8,
+        "max_per_artist": 1,
+        "availability": "include_unknown",
+        "scores_are_probabilities": false,
+        "taste_allocation": "recency_weighted_deficit_v1",
+        "positive_centroid_weights": [
+          0.6,
+          0.3,
+          0.09999999999999999
+        ],
+        "profile_as_of": "2026-12-18T00:00:00Z"
+      },
+      "diagnostics": {
+        "missing_embedding": 4,
+        "not_confirmed_available": 2,
+        "excluded_or_seed": 5,
+        "requested": 40,
+        "returned": 9,
+        "taste_allocations": [
+          5,
+          3,
+          1
+        ]
+      }
+    }
+  }
+]

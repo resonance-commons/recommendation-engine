@@ -1,6 +1,6 @@
 # Recommendation Engine
 
-Deterministic, explainable local ranking for [Resonance Commons](https://github.com/resonance-commons). Version 0.2.0 consumes a compatible taste profile and candidate recordings, applies explicit exclusions and availability, then diversifies the resulting list. It performs no network calls, account access or model training.
+Deterministic, explainable local ranking for [Resonance Commons](https://github.com/resonance-commons). Version 0.2.1 consumes a compatible taste profile and candidate recordings, applies explicit exclusions and availability, then diversifies the resulting list. It performs no network calls, account access or model training.
 
 ```sh
 uv sync --locked --dev
@@ -37,6 +37,10 @@ Code is **AGPL-3.0-or-later**, synthetic examples CC0-1.0; no weights, audio or 
 Input envelopes/records require an explicit compatible `schema_version` (major 1); additive minor versions and unknown optional fields are tolerated. Malformed or future-major data is rejected before use.
 
 See [initial verification evidence](docs/validation.md) for the exact local checks and their limits.
+
+## Performance in 0.2.1
+
+Diversification updates one cached redundancy maximum per candidate after each selection. Each candidate/selected pair is evaluated once with the original NumPy dot kernel, followed by vectorized updates and selection; no all-pairs matrix is built. Recency-weighted allocation, artist/group constraints, score explanations and public schemas are preserved. Existing profiles/candidates remain usable, with no audio reanalysis or data migration. See [performance evidence and reproduction](docs/performance.md) for measurements and numerical limits.
 
 ## Changes in 0.2.0
 

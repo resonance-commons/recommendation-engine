@@ -1,4 +1,6 @@
-# Initial local verification
+# Local verification
+
+## Initial implementation
 
 Verified on 2026-12-18 using CPython 3.12.14, uv 0.12.15 and NumPy 2.5.5 in this repository's independent virtual environment.
 
@@ -16,3 +18,9 @@ The review regression excludes known seed/disliked group aliases even when the o
 ## Temporal allocation regression (0.2.0)
 
 Before the change, the new synthetic old/recent and 80%/20% allocation cases both failed: an almost weightless ten-year-old center could win by recording-ID tie order. With weighted allocation, all 10 behavioral tests pass, including preservation of artist/source/duplicate constraints and scale-invariant shares. The 180-day aging formula remains in the independently tested taste-profile producer. This evidence is behavioral and synthetic, not a user-preference benchmark.
+
+## Performance update 0.2.1
+
+The complete local suite passes 34 tests, including 24 golden policy cases captured from 0.2.0 before optimization (3/12/128 dimensions). The temporal, artist, identity, availability and explanation tests remain in the suite. Ruff lint/format checks and the wheel build also pass. The [synthetic benchmark](performance.md) records before/after samples and the vectorization memory tradeoff; no human relevance or concurrent service capacity is claimed. This update is AI-assisted.
+
+The same 34 tests also pass against the built 0.2.1 wheel in an isolated environment with NumPy 1.26.4, covering the supported lower dependency series as well as the locked NumPy 2.5.5 environment.
