@@ -1,6 +1,7 @@
 import json
 import subprocess
 import sys
+from collections import Counter
 
 import pytest
 
@@ -153,3 +154,61 @@ def test_cli_search_results_envelope(tmp_path):
     )
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout)["recommendations"][0]["recording_id"] == "a"
+
+
+def test_recent_taste_outweighs_an_isolated_ten_year_old_like():
+    p = profile() | {
+        "positive_centroids": [
+            {"values": [0, 1], "weight": 0.5 ** (3652 / 180)},
+            {"values": [1, 0], "weight": 1},
+        ]
+    }
+    candidates = [record("a-old", [0, 1]), record("z-recent", [1, 0])]
+    result = recommend(p, candidates, top_k=1, relevance_weight=1)
+    assert result["recommendations"][0]["recording_id"] == "z-recent"
+
+
+def test_taste_shares_preserve_multiple_interests_and_are_scale_invariant():
+    p = profile() | {
+        "positive_centroids": [
+            {"values": [1, 0], "weight": 0.8},
+            {"values": [0, 1], "weight": 0.2},
+        ]
+    }
+    candidates = [record(f"a-minority-{i:02d}", [0, 1]) for i in range(12)] + [
+        record(f"z-majority-{i:02d}", [1, 0]) for i in range(12)
+    ]
+    result = recommend(p, candidates, top_k=10, relevance_weight=1)
+    counts = Counter(item["reasons"][0]["centroid_index"] for item in result["recommendations"])
+    assert counts == {0: 8, 1: 2}
+    scaled = p | {
+        "positive_centroids": [
+            {"values": [1, 0], "weight": 80},
+            {"values": [0, 1], "weight": 20},
+        ]
+    }
+    other = recommend(scaled, candidates, top_k=10, relevance_weight=1)
+    assert [r["recording_id"] for r in result["recommendations"]] == [
+        r["recording_id"] for r in other["recommendations"]
+    ]
+
+
+def test_taste_allocation_keeps_availability_artist_and_group_constraints():
+    p = profile() | {
+        "positive_centroids": [
+            {"values": [1, 0], "weight": 0.9},
+            {"values": [0, 1], "weight": 0.1},
+        ]
+    }
+    candidates = [record(f"dominant-{i}", [1, 0], artist="Same") for i in range(4)] + [
+        record("minority-a", [0, 1], recording_group_id="alias"),
+        record("minority-b", [0, 1], recording_group_id="alias"),
+        record("minority-c", [0, 1]),
+        record("unavailable", [1, 0], available=False),
+    ]
+    result = recommend(p, candidates, top_k=4, max_per_artist=1)
+    ids = [item["recording_id"] for item in result["recommendations"]]
+    assert ids[0] == "dominant-0"
+    assert len(ids) == 3
+    assert "unavailable" not in ids
+    assert len(set(ids) & {"minority-a", "minority-b"}) == 1
